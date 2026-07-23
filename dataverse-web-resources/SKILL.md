@@ -10,10 +10,10 @@ description: >
   "dashboard page", "form event handler", "side pane", "command bar", "ribbon", "modal dialog",
   "navigation", "Xrm.App", "Xrm.Navigation", "business process flow", "bpf", "stage change".
 license: MIT
-compatibility: "Dataverse Web API v9.2, Model-Driven Apps"
+compatibility: "GitHub Copilot"
 metadata:
   author: custom
-  version: "1.0.0"
+  version: "2.0.0"
   platform: "Microsoft Power Platform / Dataverse"
 ---
 

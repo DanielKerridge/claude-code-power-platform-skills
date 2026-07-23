@@ -9,10 +9,10 @@ description: >
   "find placeholders", "check for stubs", "prune the code", "code cleanup",
   "implementation review", "completeness check", "find unused code".
 license: MIT
-compatibility: "Claude Code"
+compatibility: "GitHub Copilot"
 metadata:
   author: custom
-  version: "1.0.0"
+  version: "2.0.0"
   platform: "Any codebase (TypeScript, JavaScript, C#, PowerShell, Python)"
   requires: "File system access (Read, Grep, Glob)"
 ---
@@ -56,7 +56,7 @@ Read `resources/audit-passes.md` for the detailed checklist for each pass.
 
 Before auditing, understand the codebase:
 
-1. **What's the project?** Read README, CLAUDE.md, package.json, etc.
+1. **What's the project?** Read README, `copilot-instructions.md`, package.json, etc.
 2. **What's the tech stack?** Framework, language, build tools
 3. **What's the architecture?** Entry points, services, stores, components
 4. **What was recently changed?** If there's git history, focus on recent additions

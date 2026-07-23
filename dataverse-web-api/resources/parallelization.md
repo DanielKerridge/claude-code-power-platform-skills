@@ -1,6 +1,6 @@
 # Schema Creation Parallelization
 
-When building a Dataverse schema via agent teams, certain operations can run in parallel
+When building a Dataverse schema, certain operations can run in parallel
 while others have dependencies that require sequential execution.
 
 ## Dependency Graph

@@ -3,6 +3,7 @@ name: record-screen
 description: Record a Chrome browser tab to video via CLI. Use when the user wants to capture a screen recording of a browser tab. Supports list, start, stop, caption, and status subcommands. No debug mode required — uses a Chrome extension.
 argument-hint: "[list | start --tab <n> --out <file> | caption <text> | stop | status]"
 allowed-tools: Bash
+compatibility: "GitHub Copilot"
 disable-model-invocation: false
 ---
 
@@ -14,14 +15,14 @@ Records Chrome browser tabs to MP4/WebM video using a Chrome extension + bridge 
 
 1. Install Node dependencies:
    ```
-   cd .claude/skills/record-screen/scripts && npm install
+   cd .github/copilot/skills/record-screen/scripts && npm install
    ```
 
 2. Load the Chrome extension:
    - Open `chrome://extensions` in Chrome
    - Enable **Developer mode** (toggle in top-right)
    - Click **Load unpacked**
-   - Select the `.claude/skills/record-screen/extension` folder
+   - Select the `.github/copilot/skills/record-screen/extension` folder
 
 That's it. The bridge server auto-starts when you run any command.
 
@@ -30,7 +31,7 @@ That's it. The bridge server auto-starts when you run any command.
 Run the recording script with:
 
 ```
-node .claude/skills/record-screen/scripts/record.js $ARGUMENTS
+node .github/copilot/skills/record-screen/scripts/record.js $ARGUMENTS
 ```
 
 ### Subcommands
@@ -91,9 +92,9 @@ Example workflow:
 node record.js start --tab 1 --out demo.mp4
 # For each action, call the browser tool AND curl caption in parallel:
 #   browser: navigate to Wikipedia  +  bash: curl caption "Navigating to Wikipedia"
-#   browser: type in search box     +  bash: curl caption "Searching for Claude AI"
+#   browser: type in search box     +  bash: curl caption "Searching for Power Platform"
 #   browser: scroll down            +  bash: curl caption "Scrolling down"
-#   browser: click link             +  bash: curl caption "Clicking the Anthropic link"
+#   browser: click link             +  bash: curl caption "Clicking the Microsoft link"
 node record.js stop
 ```
 
@@ -106,9 +107,9 @@ The captions file is saved as `<video-name>.captions.json` in the same directory
   "totalFrames": 76,
   "captions": [
     { "videoTime": 1.2, "text": "Navigated to Wikipedia main page" },
-    { "videoTime": 4.6, "text": "Searched for Claude AI" },
+    { "videoTime": 4.6, "text": "Searched for Power Platform" },
     { "videoTime": 8.0, "text": "Scrolled down the page" },
-    { "videoTime": 11.4, "text": "Clicked on the Anthropic link" }
+    { "videoTime": 11.4, "text": "Clicked on the Microsoft link" }
   ]
 }
 ```

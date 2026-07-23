@@ -12,10 +12,10 @@ description: >
   "file column", "image column", "pcf control", "security role", "column security",
   "environment variable", "custom api", "data migration", "solution import".
 license: MIT
-compatibility: "Dataverse Web API v9.2, OData v4.0, OAuth 2.0"
+compatibility: "GitHub Copilot"
 metadata:
   author: custom
-  version: "1.0.0"
+  version: "2.0.0"
   platform: "Microsoft Power Platform / Dataverse"
   api-version: "v9.2"
 ---
@@ -199,7 +199,7 @@ Read `resources/publishing-ops.md` for selective vs full publishing and Validate
 - `resources/publishing-ops.md` -- PublishXml, Custom APIs, business rules, workflow
 - `resources/best-practices.md` -- No placeholder columns, idempotent scripts, token management, naming
 - `resources/formula-columns.md` -- Formula column creation, supported types/functions, limitations
-- `resources/parallelization.md` -- Schema creation dependency graph, agent team strategies
+- `resources/parallelization.md` -- Schema creation dependency graph, parallelization strategies
 - `resources/grid-controls.md` -- Grid types: Power Apps Grid Control, Editable Grid, nested grids, Kanban alternatives
 - `resources/advanced-column-types.md` -- Rich text, address, file, image, auto-number, multi-select, currency details
 - `resources/business-rules.md` -- Business rules via API, XAML patterns, decision guide vs JS vs plugins

@@ -8,10 +8,10 @@ description: >
   Triggers on: "power apps", "code app", "pac code", "dataverse", "power platform app",
   "vibe coding", "scaffold power app", "deploy code app".
 license: MIT
-compatibility: "Requires Node.js LTS, npm, Power Platform CLI (pac), VS Code"
+compatibility: "GitHub Copilot"
 metadata:
   author: custom
-  version: "1.0.0"
+  version: "2.0.0"
   platform: "Microsoft Power Platform"
   sdk-version: "@microsoft/power-apps ^1.0.3"
 ---

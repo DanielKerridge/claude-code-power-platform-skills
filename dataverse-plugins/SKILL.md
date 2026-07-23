@@ -9,10 +9,10 @@ description: >
   "IPlugin", "execution pipeline", "plugin trace", "InvalidPluginExecutionException",
   "PreValidation", "PostOperation".
 license: MIT
-compatibility: "Dataverse SDK, .NET 4.6.2+, Plugin Registration Tool"
+compatibility: "GitHub Copilot"
 metadata:
   author: custom
-  version: "1.0.0"
+  version: "2.0.0"
   platform: "Microsoft Power Platform / Dataverse"
 ---
 

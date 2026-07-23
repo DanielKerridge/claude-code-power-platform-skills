@@ -1,11 +1,12 @@
-# Fallback Mode: Single-Agent Structured Planning
+# Single-Agent Structured Planning
 
-Use this when Agent Teams are not enabled (CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS is not set).
+This describes the standard planning approach for GitHub Copilot, where one AI performs
+all three roles sequentially to ensure thorough multi-perspective analysis.
 
 ## How It Works
 
-Instead of spawning three agents, the Lead performs all three roles sequentially
-using sub-agents (Task tool) for parallel research where possible.
+The AI performs all three roles in sequence — Data Architect, UX Designer, and Skeptic —
+to produce a well-rounded, self-reviewed plan before implementation begins.
 
 ## Workflow
 
@@ -43,22 +44,9 @@ Present to user for approval.
 
 ## Quality Notes
 
-Single-agent planning produces good results but has one weakness compared to
-agent teams: the same "mind" that designed the schema is reviewing it. Agent teams
-provide genuinely independent perspectives that catch more blind spots.
-
-To compensate:
+Single-agent planning produces good results. To maximize review quality:
 - Be extra rigorous on the Skeptic pass — go through EVERY checklist item
-- Consider spawning a sub-agent (Task tool, general-purpose) specifically for the
-  Skeptic review, giving it the schema and UX design as input
 - Ask the user to review the Skeptic findings themselves before finalizing
+- For complex apps (5+ tables, multiple personas, approval workflows), consider
+  breaking the planning session into multiple focused conversations, one per role
 
-## Suggesting Agent Teams
-
-If the user seems to be planning a complex app (5+ tables, multiple personas,
-approval workflows), suggest enabling Agent Teams:
-
-"This is a complex app. For better planning quality, you could enable Agent Teams
-by adding `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` to your `.claude/settings.json`
-env block and restarting. This would let three independent AI specialists debate
-the design before implementation."

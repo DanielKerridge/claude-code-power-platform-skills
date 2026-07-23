@@ -158,19 +158,19 @@ const result = await model.generateContent([
 ]);
 ```
 
-## Integration with Claude in Chrome
+## Integration with Browser Automation Tools
 
-When using Claude in Chrome, you can automate the full pipeline:
+When using browser automation tools (e.g., Playwright MCP), you can automate the full pipeline:
 
-1. **Record** using `gif_creator` (start_recording → actions → stop_recording → export)
-2. **Capture captions** by logging each action in the structured format
-3. **Export GIF** to a known path
-4. **Save captions** to a text file
+1. **Walk through the app** using playwright_navigate, playwright_click, playwright_fill
+2. **Capture screenshots** at each step using playwright_screenshot
+3. **Log captions** in the structured format for each action taken
+4. **Save screenshots** to a known directory (e.g., `tests/recordings/`)
 5. **Run the review script** via Bash tool:
 
 ```bash
 export GEMINI_API_KEY=$(grep "^GEMINI_API_KEY=" .env.local | cut -d= -f2)
-node tests/visual-review.mjs ./tests/recordings/test-run.gif ./tests/recordings/captions.txt
+node tests/visual-review.mjs ./tests/recordings/ ./tests/recordings/captions.txt
 ```
 
 ## Cost Considerations

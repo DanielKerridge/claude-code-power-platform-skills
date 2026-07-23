@@ -2,27 +2,27 @@
 name: visual-qa
 description: >
   AI-powered visual QA testing that walks through an app in the browser, records every action
-  with annotated captions (what was done, what should happen), captures screenshots/GIFs, and
-  sends the evidence to Gemini for automated review. Catches UX misalignments, broken flows,
-  missing states, and edge cases that traditional tests miss. Can use Agent Teams for parallel
-  test coverage. Triggers on: "visual test", "visual qa", "test the app", "qa review",
+  with annotated captions (what was done, what should happen), captures screenshots, and
+  reviews the evidence for automated review. Catches UX misalignments, broken flows,
+  missing states, and edge cases that traditional tests miss. Triggers on: "visual test",
+  "visual qa", "test the app", "qa review",
   "check the ui", "record a test", "walk through the app", "e2e test", "end to end test",
-  "catch edge cases", "gemini review", "screen test", "ux test", "visual regression".
+  "catch edge cases", "screen test", "ux test", "visual regression".
 license: MIT
-compatibility: "Claude Code with Claude in Chrome MCP, Gemini API for review"
+compatibility: "GitHub Copilot with Playwright MCP or browser automation tools"
 metadata:
   author: custom
-  version: "1.0.0"
+  version: "2.0.0"
   platform: "Any web application"
-  requires: "Claude in Chrome extension, Gemini API key"
+  requires: "Playwright MCP server or equivalent browser automation tool"
 ---
 
 # Visual QA — AI-Powered Visual Testing Skill
 
 You perform visual quality assurance by walking through a web app in the browser,
-recording every action with structured captions, and sending the evidence to Gemini
-for automated review. You catch what traditional unit/integration tests miss:
-misaligned layouts, confusing UX, broken visual states, and edge cases.
+recording every action with structured captions, and reviewing the evidence.
+You catch what traditional unit/integration tests miss: misaligned layouts, confusing UX,
+broken visual states, and edge cases.
 
 ## CRITICAL RULES
 
@@ -31,18 +31,17 @@ misaligned layouts, confusing UX, broken visual states, and edge cases.
    wait must have an ACTION, INTENT, and EXPECT block. Read `resources/caption-format.md`.
 3. **Never skip the edge case checklist.** After the happy path, run through edge cases.
    Read `resources/edge-cases.md`.
-4. **The GIF recording must be started BEFORE the first action** and stopped AFTER the last.
-5. **Gemini reviews the FULL evidence** — screenshots + captions + GIF. Not just one piece.
+4. **If using screen recording, start BEFORE the first action** and stop AFTER the last.
 
 ## How It Works
 
 ```
 ┌─────────────┐    ┌──────────────┐    ┌─────────────┐    ┌──────────────┐
-│ 1. Plan the │───▶│ 2. Walk the  │───▶│ 3. Collect   │───▶│ 4. Send to   │
-│    test run  │    │    app       │    │    evidence  │    │    Gemini     │
+│ 1. Plan the │───▶│ 2. Walk the  │───▶│ 3. Collect   │───▶│ 4. Review    │
+│    test run  │    │    app       │    │    evidence  │    │    findings  │
 └─────────────┘    └──────────────┘    └─────────────┘    └──────────────┘
   What to test       Click, type,       Screenshots,        AI reviews
-  and expect         scroll, wait       GIF, captions       actual vs expected
+  and expect         scroll, wait       captions            actual vs expected
 ```
 
 ## Workflow
@@ -59,21 +58,23 @@ Write the test plan as a caption script. Read `resources/caption-format.md` for 
 
 ### Phase 2 — Execute the Test Run
 
-Use Claude in Chrome tools to walk through the app:
+Use available browser automation tools (e.g., Playwright MCP) to walk through the app:
 
 ```
-1. Navigate to the app URL (mcp__claude-in-chrome__navigate)
-2. Start GIF recording (mcp__claude-in-chrome__gif_creator: start_recording)
-3. Take initial screenshot (mcp__claude-in-chrome__computer: screenshot)
-4. For each test step:
+1. Navigate to the app URL
+   - Playwright: playwright_navigate({ url: "..." })
+2. Take initial screenshot
+   - Playwright: playwright_screenshot({ name: "initial-state" })
+3. For each test step:
    a. Log the caption (ACTION, INTENT, EXPECT)
    b. Take a "before" screenshot
    c. Perform the action (click, type, scroll)
+      - Playwright: playwright_click({ selector: "..." })
+      - Playwright: playwright_fill({ selector: "...", value: "..." })
+      - Playwright: playwright_scroll({ selector: "...", direction: "down" })
    d. Wait for the page to settle
    e. Take an "after" screenshot
    f. Note any discrepancies from expected behavior
-5. Stop GIF recording (mcp__claude-in-chrome__gif_creator: stop_recording)
-6. Export GIF (mcp__claude-in-chrome__gif_creator: export)
 ```
 
 ### Phase 3 — Edge Case Testing
@@ -89,15 +90,14 @@ For each applicable edge case:
 Gather all evidence into a structured report:
 - The caption script (expected behavior)
 - Screenshots at each step (actual behavior)
-- The GIF recording (full flow)
 - Edge case results
 
-### Phase 5 — Gemini Review (Optional)
+### Phase 5 — AI Review (Optional)
 
-If the user has a Gemini API key, send the evidence for AI review.
-Read `resources/gemini-review.md` for the integration approach.
+If an AI review API (e.g., Gemini) is configured, send the screenshots and captions
+for automated analysis. Read `resources/gemini-review.md` for the integration approach.
 
-Gemini analyzes:
+The AI analyzes:
 - Visual alignment (are elements properly positioned?)
 - Content accuracy (do labels/values match expectations?)
 - State consistency (do UI states match the action taken?)
@@ -127,26 +127,24 @@ SCREENSHOT: [reference to screenshot]
 RECOMMENDATION: [how to fix]
 ```
 
-## Agent Team Mode (Optional)
+## Multi-Perspective Testing
 
-For large apps, spawn a team for parallel test coverage:
+For large apps, divide testing responsibilities across focused sessions:
 
-| Role | Agent Name | Tests |
-|---|---|---|
-| Happy Path Tester | `happy-path` | Core user flows, CRUD operations |
-| Edge Case Hunter | `edge-hunter` | Empty states, long text, permissions, error handling |
-| Visual Inspector | `visual-inspector` | Layout, alignment, responsive, accessibility |
+| Focus Area | Tests |
+|---|---|
+| **Happy Path** | Core user flows, CRUD operations |
+| **Edge Cases** | Empty states, long text, permissions, error handling |
+| **Visual Inspection** | Layout, alignment, responsive, accessibility |
 
-Each agent walks the app independently and produces their own findings.
-The Lead merges results into a single report.
+Read `resources/team-testing.md` for structured test orchestration across these areas.
 
-Read `resources/team-testing.md` for agent team test orchestration.
+## Without Browser Automation Tools
 
-## Without Claude in Chrome
-
-If the Chrome extension isn't available, the skill can still generate:
+If browser automation tools are not available, the skill can still generate:
 - A structured test plan with the caption format
 - An edge case checklist customized to the app
 - A manual testing script the user can follow
 
-The user would then record their own screen and send the video + captions to Gemini.
+The user would then record their own screen and provide screenshots for review.
+

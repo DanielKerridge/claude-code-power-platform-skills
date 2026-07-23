@@ -8,10 +8,10 @@ description: >
   "pac pcf", "pcf init", "pcf push", "ControlManifest", "StandardControl",
   "ReactControl", "updateView", "getOutputs".
 license: MIT
-compatibility: "Power Apps Component Framework, Dataverse"
+compatibility: "GitHub Copilot"
 metadata:
   author: custom
-  version: "1.0.0"
+  version: "2.0.0"
   platform: "Microsoft Power Platform / Dataverse"
 ---
 

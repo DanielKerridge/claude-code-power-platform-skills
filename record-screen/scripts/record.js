@@ -69,9 +69,15 @@ async function serve() {
   }
 
   function readBody(req) {
-    return new Promise((resolve) => {
+    const MAX_BODY = 64 * 1024; // 64 KB
+    return new Promise((resolve, reject) => {
       let body = '';
-      req.on('data', (c) => (body += c));
+      req.on('data', (c) => {
+        body += c;
+        if (body.length > MAX_BODY) {
+          reject(new Error('Request body too large'));
+        }
+      });
       req.on('end', () => resolve(body));
     });
   }
@@ -152,6 +158,22 @@ async function serve() {
           return;
         }
 
+        // Validate output file path — must resolve within the current working directory
+        const rawOutputFile = body.outputFile || 'recording.mp4';
+        const resolvedOutput = path.resolve(rawOutputFile);
+        const cwd = process.cwd() + path.sep;
+        const allowedExt = ['.mp4', '.webm'];
+        if (
+          !resolvedOutput.startsWith(cwd) ||
+          !allowedExt.includes(path.extname(resolvedOutput).toLowerCase())
+        ) {
+          res.statusCode = 400;
+          res.end(JSON.stringify({
+            error: 'Invalid output file path. Must be a relative .mp4 or .webm path within the current directory.',
+          }));
+          return;
+        }
+
         // Create temp dir for frames
         const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'screen-rec-'));
 
@@ -167,14 +189,14 @@ async function serve() {
         }
 
         recordingState = {
-          outputFile: body.outputFile,
+          outputFile: resolvedOutput,
           tempDir,
           frameCount: 0,
           startTime: Date.now(),
           captions: [],
         };
 
-        res.end(JSON.stringify({ status: 'recording_started' }));
+        res.end(JSON.stringify({ status: 'recording_started', file: resolvedOutput }));
       }
       // --- Stop recording ---
       else if (req.method === 'POST' && req.url === '/api/stop') {
@@ -264,7 +286,7 @@ async function serve() {
         }
 
         const body = JSON.parse(await readBody(req));
-        const text = body.text || '';
+        const text = (body.text || '').slice(0, 500);
         const wallClockOffset = (Date.now() - recordingState.startTime) / 1000;
 
         recordingState.captions.push({
@@ -347,7 +369,7 @@ async function serve() {
     });
   });
 
-  server.listen(PORT, () => {
+  server.listen(PORT, '127.0.0.1', () => {
     console.log(`Record Screen server running on port ${PORT}`);
     console.log('Waiting for Chrome extension to connect...');
 
@@ -463,7 +485,7 @@ async function listTabs() {
 
 async function startRecording(args) {
   const tabArg = args.tab;
-  const outputFile = path.resolve(args.out || 'recording.mp4');
+  const outputFile = args.out || 'recording.mp4';
 
   if (!tabArg) {
     console.error('Error: --tab is required.');
@@ -498,7 +520,7 @@ async function startRecording(args) {
 
   console.log('RECORDING_STARTED');
   console.log(`TAB: ${tabInfo?.title || tabId}`);
-  console.log(`FILE: ${outputFile}`);
+  console.log(`FILE: ${result.file || outputFile}`);
 }
 
 async function stopRecording() {
